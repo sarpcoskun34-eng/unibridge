@@ -139,6 +139,19 @@
       .footer { display: block; }
       .footer span { display: block; margin-top: 5px; }
     }
+    .city-chips button { padding: 8px 11px; border: 1px solid rgba(31,53,33,.25); border-radius: 999px; background: transparent; color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .city-chips button:hover, .city-chips button[aria-pressed="true"] { background: var(--ink); color: white; }
+    .city-details { margin-top: 15px; border-top: 1px solid #a8c95a; padding-top: 12px; }
+    .city-details p { font-size: 13px; max-width: none; color: var(--ink); }
+    .resource-link { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+    .country-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .country-card { padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .country-card summary { cursor: pointer; font-size: 15px; font-weight: 700; }
+    .country-card p, .country-card li { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .country-card ul { padding-left: 19px; margin: 10px 0; }
+    .country-card a { overflow-wrap: anywhere; }
+    .nav a:focus-visible, button:focus-visible, summary:focus-visible, .resource-link:focus-visible { outline: 3px solid #718b27; outline-offset: 3px; }
+    @media (max-width: 760px) { .country-grid { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
@@ -149,6 +162,7 @@
     <a class="brand" href="#" aria-label="UniBridge home"><span class="brand-mark">↗</span>unibridge</a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
+      <a href="#country-guides">Country guides</a>
       <a href="#checklist">Your checklist</a>
       <a class="nav-cta" href="#checklist">Explore the demo <span aria-hidden="true">↗</span></a>
     </nav>
@@ -204,7 +218,12 @@
             <div class="section-kicker">Pilot city</div>
             <h3>Hello, Bremen.</h3>
             <p>UniBridge starts by exploring the needs of international students in Bremen, then can grow with what students tell us.</p>
-            <div class="city-chips"><span>City essentials</span><span>University steps</span><span>Student life</span></div>
+            <div class="city-chips" aria-label="Bremen guides">
+              <button type="button" data-city="city" aria-pressed="true" aria-controls="city-details">City essentials</button>
+              <button type="button" data-city="university" aria-pressed="false" aria-controls="city-details">University steps</button>
+              <button type="button" data-city="life" aria-pressed="false" aria-controls="city-details">Student life</button>
+            </div>
+            <div class="city-details" id="city-details" aria-live="polite"></div>
           </div>
           <div class="panel note-card">
             <div class="note-icon" aria-hidden="true">↗</div>
@@ -213,6 +232,22 @@
           </div>
         </aside>
       </div>
+    </section>
+
+    <section class="shell section" id="country-guides">
+      <div class="section-head">
+        <div><div class="section-kicker">Before you travel</div><h2>Study in Bremen by country</h2></div>
+        <p class="section-intro">Choose a passport country for a short guide to the German study visa process. Requirements can change. Check the linked official guidance for your circumstances.</p>
+      </div>
+      <div class="country-grid">
+        <details class="country-card"><summary>Türkiye</summary><p>Students with Turkish passports generally apply for a national study visa before travelling. Prepare your admission letter, academic documents, proof of funding and health insurance. Applications for studies are handled through the Consular Services Portal.</p><a class="resource-link" href="https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2720740-2720740" target="_blank" rel="noopener noreferrer">German missions in Türkiye ↗</a></details>
+        <details class="country-card"><summary>India</summary><p>For a study visa, applicants with Indian academic qualifications usually need an APS certificate. Prepare admission, financial and insurance evidence and follow the German missions’ application instructions.</p><a class="resource-link" href="https://india.diplo.de/in-en/service/2756350-2756350" target="_blank" rel="noopener noreferrer">German missions in India ↗</a></details>
+        <details class="country-card"><summary>China</summary><p>Applicants with Chinese school qualifications generally complete the APS verification process before a study visa application. Check the official exceptions and prepare admission and funding evidence.</p><a class="resource-link" href="https://china.diplo.de/resource/blob/1302044/c590dcf5f1c339b8367a92744f4ff202/pdf-merkblatt-natvisum-studium-data.pdf" target="_blank" rel="noopener noreferrer">Official study visa checklist ↗</a></details>
+        <details class="country-card"><summary>Pakistan</summary><p>Apply for a national study visa if required. The German missions list admission, academic records and proof of funding among the documents. Check the current appointment process on their site.</p><a class="resource-link" href="https://pakistan.diplo.de/pk-en/service/2-study-visa-seite-1676104" target="_blank" rel="noopener noreferrer">German missions in Pakistan ↗</a></details>
+        <details class="country-card"><summary>United States</summary><p>US passport holders can generally enter Germany without a visa and apply for a study residence permit in Germany. Apply before the visa-free stay expires. Prepare admission, funding and insurance documents.</p><a class="resource-link" href="https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/02-arbeiten-606704" target="_blank" rel="noopener noreferrer">Federal Foreign Office visa guidance ↗</a></details>
+        <details class="country-card"><summary>Japan</summary><p>Japanese passport holders can generally apply for a residence permit after entering Germany without a visa. Arrange admission, funding and health insurance and contact the local immigration office before the visa-free period ends.</p><a class="resource-link" href="https://japan.diplo.de/ja-ja/service/study-908722" target="_blank" rel="noopener noreferrer">German missions in Japan ↗</a></details>
+      </div>
+      <p class="section-intro" style="max-width: none; margin-top: 16px">EU/EEA and Swiss citizens have different rules. Your passport, residence status and qualifications determine which guidance applies. <a href="https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/08-studentenvisum-606690">Check the Federal Foreign Office guidance</a>.</p>
     </section>
 
     <section class="shell how-section" id="how-it-works">
@@ -229,6 +264,41 @@
   <footer class="shell footer"><strong>unibridge</strong><span>Making the first 90 days in Germany easier for international students.</span><span>Early concept · Bremen, Germany</span></footer>
 
   <script>
+    const cityGuides = {
+      city: {
+        text: "Register your main address in Bremen within two weeks of moving in. Check the city’s document list and arrange an appointment with a BürgerServiceCenter. Ask your landlord for the Wohnungsgeberbestätigung.",
+        url: "https://www.service.bremen.de/dienstleistungen/registering-your-place-of-residence-when-moving-from-abroad-145790",
+        label: "Bremen residence registration"
+      },
+      university: {
+        text: "Confirm your admission and enrolment deadlines with your university. Arrange health insurance and check how your university receives proof of coverage. Constructor University provides its own insurance instructions.",
+        url: "https://constructor.university/student-life/student-services/registrar-services/health-insurance",
+        label: "Constructor University health insurance"
+      },
+      life: {
+        text: "Explore student support and campus activities through your university. If you need a study residence permit and live in the city of Bremen, check the Migration Office’s application requirements.",
+        url: "https://www.service.bremen.de/dienstleistungen/aufenthaltserlaubnis-zum-zwecke-des-studiums-beantragen-210978",
+        label: "Bremen student residence permit"
+      }
+    };
+    const cityButtons = document.querySelectorAll("[data-city]");
+    const cityDetails = document.querySelector("#city-details");
+    function showCityGuide(key) {
+      const guide = cityGuides[key];
+      cityButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.city === key)));
+      const description = document.createElement("p");
+      description.textContent = guide.text;
+      const link = document.createElement("a");
+      link.className = "resource-link";
+      link.href = guide.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = guide.label + " ↗";
+      cityDetails.replaceChildren(description, link);
+    }
+    cityButtons.forEach(button => button.addEventListener("click", () => showCityGuide(button.dataset.city)));
+    showCityGuide("city");
+
     const checkboxes = [...document.querySelectorAll("[data-task]")];
     const progressCount = document.querySelector("#progress-count");
     const progressFill = document.querySelector("#progress-fill");
