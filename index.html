@@ -168,6 +168,25 @@
     @media (max-width: 760px) {
       .student-visual { height: auto; aspect-ratio: 1.55; border-radius: 20px; }
     }
+    .profile-panel, .reminder-panel { padding: 22px; }
+    .profile-panel { margin-bottom: 18px; }
+    .profile-panel h3, .reminder-panel h3 { margin: 5px 0 10px; font-size: 19px; letter-spacing: -.035em; }
+    .profile-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .profile-fields label, .date-control { display: grid; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .profile-fields select, .date-control input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); color: var(--ink); font: inherit; }
+    .profile-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 10px 0 0; }
+    .plan-task { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .plan-task:last-child { border-bottom: 0; }
+    .plan-task .task { border: 0; padding: 0; grid-template-columns: 20px 1fr; }
+    .task-tools { display: flex; align-items: end; gap: 9px; flex-wrap: wrap; margin: 9px 0 0 32px; }
+    .date-control input { padding: 6px 8px; }
+    .calendar-button { border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 9px; padding: 7px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .calendar-button:disabled { opacity: .5; cursor: default; }
+    .reminder-item { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .reminder-item strong { display: block; }
+    .reminder-item small { color: var(--muted); }
+    .plan-task .resource-link { margin-left: 32px; }
+    @media (max-width: 760px) { .profile-fields { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -203,22 +222,44 @@
     <section class="shell section" id="checklist">
       <div class="section-head">
         <div><div class="section-kicker">A starting point</div><h2>Your first steps, in one place.</h2></div>
-        <p class="section-intro">A sample checklist for students arriving in Bremen. Tick a task to track your progress on this device.</p>
+        <p class="section-intro">Choose your profile, mark tasks complete and set your own reminder dates.</p>
+      </div>
+      <div class="panel profile-panel">
+        <div><div class="section-kicker">Personalize your plan</div><h3>Tell us about your arrival</h3></div>
+        <div class="profile-fields">
+          <label>Passport country or region
+            <select id="profile-country">
+              <option value="">Choose your passport</option>
+              <option>Türkiye</option><option>India</option><option>China</option><option>Pakistan</option>
+              <option>United States</option><option>Japan</option><option>Albania</option>
+              <option>Bosnia and Herzegovina</option><option>Serbia</option><option>North Macedonia</option>
+              <option>Montenegro</option><option>Azerbaijan</option>
+              <option value="eu">Other EU/EEA or Swiss passport</option><option value="other">Other passport</option>
+            </select>
+          </label>
+          <label>University in Bremen
+            <select id="profile-university">
+              <option value="">Choose your university</option>
+              <option value="constructor">Constructor University</option>
+              <option value="bremen">University of Bremen</option>
+              <option value="other">Another university</option>
+            </select>
+          </label>
+        </div>
+        <p class="profile-note">Your choices, progress and dates are saved in this browser. Check your own circumstances and official deadlines.</p>
       </div>
       <div class="workspace">
         <div class="panel checklist">
           <div class="checklist-top">
-            <div><h3>Your arrival checklist</h3><p>Example tasks for your first weeks in Bremen</p></div>
-            <div class="progress-number"><span id="progress-count">0/5</span><small>tasks done</small></div>
+            <div><h3>Your arrival checklist</h3><p id="plan-description">Choose your profile to tailor the plan.</p></div>
+            <div class="progress-number"><span id="progress-count">0/0</span><small>tasks done</small></div>
           </div>
-          <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
-          <label class="task"><input type="checkbox" data-task="0"><span class="check" aria-hidden="true">✓</span><span><strong>Check your city registration requirements</strong><small>Find out which documents and appointment steps apply to you.</small></span><span class="task-time">First weeks</span></label>
-          <label class="task"><input type="checkbox" data-task="1"><span class="check" aria-hidden="true">✓</span><span><strong>Confirm your health insurance coverage</strong><small>Make sure your insurance status is clear for your studies.</small></span><span class="task-time">First weeks</span></label>
-          <label class="task"><input type="checkbox" data-task="2"><span class="check" aria-hidden="true">✓</span><span><strong>Complete your university onboarding</strong><small>Review the tasks and deadlines from your university.</small></span><span class="task-time">First month</span></label>
-          <label class="task"><input type="checkbox" data-task="3"><span class="check" aria-hidden="true">✓</span><span><strong>Collect your key documents</strong><small>Keep enrollment, insurance and registration records together.</small></span><span class="task-time">First month</span></label>
-          <label class="task"><input type="checkbox" data-task="4"><span class="check" aria-hidden="true">✓</span><span><strong>Explore student support and campus life</strong><small>Look for student services, clubs and activities that interest you.</small></span><span class="task-time">First 90 days</span></label>
+          <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+          <div id="task-list"></div>
+          <noscript>Please enable JavaScript to personalize and save your checklist.</noscript>
         </div>
         <aside class="side-stack">
+          <div class="panel reminder-panel"><div class="section-kicker">Your dates</div><h3>Upcoming reminders</h3><p class="profile-note">Dates you set appear here. Add a reminder to your calendar for notifications.</p><div id="reminder-list" aria-live="polite"></div></div>
           <div class="panel city-card">
             <div class="section-kicker">Pilot city</div>
             <h3>Hello, Bremen.</h3>
@@ -310,29 +351,239 @@
     cityButtons.forEach(button => button.addEventListener("click", () => showCityGuide(button.dataset.city)));
     showCityGuide("city");
 
-    const checkboxes = [...document.querySelectorAll("[data-task]")];
-    const progressCount = document.querySelector("#progress-count");
-    const progressFill = document.querySelector("#progress-fill");
-    const progressBar = document.querySelector('[role="progressbar"]');
-    const storageKey = "unibridge-checklist-v1";
-
-    function updateProgress() {
-      const completed = checkboxes.filter((checkbox) => checkbox.checked).length;
-      progressCount.textContent = completed + "/" + checkboxes.length;
-      progressFill.style.width = (completed / checkboxes.length * 100) + "%";
-      progressBar.setAttribute("aria-valuenow", completed);
-      checkboxes.forEach((checkbox) => checkbox.closest(".task").classList.toggle("done", checkbox.checked));
-      localStorage.setItem(storageKey, JSON.stringify(checkboxes.map((checkbox) => checkbox.checked)));
-    }
-
+    const countrySelect = document.querySelector("#profile-country");
+    const universitySelect = document.querySelector("#profile-university");
+    const taskList = document.querySelector("#task-list");
+    const reminderList = document.querySelector("#reminder-list");
+    const storageKey = "unibridge-plans-v2";
+    const universities = {
+      constructor: {
+        name: "Constructor University",
+        onboarding: "https://constructor.university/new-student-faq",
+        insurance: "https://constructor.university/student-life/student-services/registrar-services/health-insurance",
+        services: "https://constructor.university/student-life/student-services/the-team"
+      },
+      bremen: {
+        name: "University of Bremen",
+        onboarding: "https://www.uni-bremen.de/en/studies/starting-your-studies.html",
+        insurance: "https://www.uni-bremen.de/en/studies/starting-your-studies/formalitaeten/health-insurance",
+        services: "https://www.uni-bremen.de/en/studies/starting-your-studies/international-students/offers-for-international-students/preparation-from-abroad"
+      }
+    };
+    const registrationUrl = "https://www.service.bremen.de/dienstleistungen/registering-your-place-of-residence-when-moving-from-abroad-145790";
+    const visaUrl = "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/08-studentenvisum-606690";
+    const countryGuides = [...document.querySelectorAll(".country-card")];
+    let state = { country: "", university: "", plans: {} };
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      checkboxes.forEach((checkbox, index) => { checkbox.checked = Boolean(saved[index]); });
-    } catch {
-      localStorage.removeItem(storageKey);
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (saved && saved.plans && typeof saved.plans === "object") {
+        state = saved;
+      } else {
+        const old = JSON.parse(localStorage.getItem("unibridge-checklist-v1") || "[]");
+        const keys = ["registration", "insurance", "enrolment", "documents", "life"];
+        state.plans["|"] = Object.fromEntries(keys.map((key, i) => [key, { done: Boolean(old[i]), date: "" }]));
+      }
+    } catch { /* The demo still works when browser storage is unavailable. */ }
+    countrySelect.value = state.country || "";
+    universitySelect.value = state.university || "";
+    function save() {
+      state.country = countrySelect.value;
+      state.university = universitySelect.value;
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Storage may be blocked. */ }
     }
-    checkboxes.forEach((checkbox) => checkbox.addEventListener("change", updateProgress));
-    updateProgress();
+    function planKey() { return countrySelect.value + "|" + universitySelect.value; }
+    function plan() {
+      const key = planKey();
+      if (!state.plans[key]) state.plans[key] = {};
+      return state.plans[key];
+    }
+    function tasks() {
+      const country = countrySelect.value;
+      const uni = universities[universitySelect.value];
+      const result = [];
+      const guide = countryGuides.find(c => c.querySelector("summary").textContent === country);
+      if (country && country !== "eu") {
+        result.push({
+          id: "visa", title: guide ? "Check entry rules for " + country : "Check entry and residence requirements",
+          text: guide ? guide.querySelector("p").textContent + " Verify your individual circumstances." : "Check the guidance for your passport and your individual status before travelling. Visa requirements and exceptions vary.",
+          url: visaUrl, link: "Federal Foreign Office guidance"
+        });
+      } else if (country === "eu") {
+        result.push({
+          id: "visa", title: "Check your EU/EEA or Swiss entry rules",
+          text: "Review the rules for your citizenship and any residence formalities that apply after arrival.",
+          url: visaUrl, link: "Federal Foreign Office guidance"
+        });
+      }
+      result.push(
+        { id: "registration", title: "Register your Bremen address", text: "Check the required documents and arrange an appointment. Ask your landlord for a Wohnungsgeberbestätigung.", url: registrationUrl, link: "Bremen registration service" },
+        { id: "insurance", title: "Confirm health insurance", text: uni ? "Check " + uni.name + "’s insurance instructions and confirm how proof is submitted." : "Confirm your coverage and ask your university how to submit proof.", url: uni?.insurance, link: "University insurance guidance" },
+        { id: "enrolment", title: "Complete university onboarding", text: uni ? "Review the admission and enrolment instructions from " + uni.name + "." : "Review your university’s admission and enrolment instructions.", url: uni?.onboarding, link: "University onboarding guidance" },
+        { id: "documents", title: "Collect your key documents", text: "Keep your admission, identity, insurance and registration documents accessible." },
+        { id: "life", title: "Explore student support", text: uni ? "Find student services and activities at " + uni.name + "." : "Explore university support, student clubs and local activities.", url: uni?.services, link: "University student services" }
+      );
+      return result;
+    }
+    function entry(id) {
+      const p = plan();
+      if (!p[id]) p[id] = { done: false, date: "" };
+      return p[id];
+    }
+    function localToday() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    }
+    function displayDate(value) {
+      return new Date(value + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    }
+    function updateProgress() {
+      const list = tasks();
+      const count = list.filter(t => entry(t.id).done).length;
+      document.querySelector("#progress-count").textContent = count + "/" + list.length;
+      document.querySelector("#progress-fill").style.width = (count / list.length * 100) + "%";
+      const bar = document.querySelector('[role="progressbar"]');
+      bar.setAttribute("aria-valuemax", list.length);
+      bar.setAttribute("aria-valuenow", count);
+    }
+    function updateReminders() {
+      const today = localToday();
+      const dated = tasks().filter(t => entry(t.id).date && !entry(t.id).done)
+        .sort((a,b) => entry(a.id).date.localeCompare(entry(b.id).date));
+      reminderList.replaceChildren();
+      if (!dated.length) {
+        const p = document.createElement("p");
+        p.className = "profile-note";
+        p.textContent = "No pending dates yet.";
+        reminderList.append(p);
+      }
+      dated.forEach(t => {
+        const item = document.createElement("div");
+        item.className = "reminder-item";
+        const title = document.createElement("strong");
+        title.textContent = t.title;
+        const date = document.createElement("small");
+        const value = entry(t.id).date;
+        date.textContent = displayDate(value) + (value < today ? " · Overdue" : value === today ? " · Today" : "");
+        item.append(title, date);
+        reminderList.append(item);
+      });
+    }
+    function calendarDownload(task) {
+      const date = entry(task.id).date;
+      if (!date) return;
+      const stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/, "Z");
+      const day = date.replace(/-/g,"");
+      const escapeIcs = s => s.replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/;/g,"\\;").replace(/,/g,"\\,");
+      const lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UniBridge//Arrival reminders//EN",
+        "BEGIN:VEVENT", "UID:" + task.id + "-" + day + "@unibridge.example",
+        "DTSTAMP:" + stamp, "DTSTART:" + day + "T090000", "DTEND:" + day + "T091500",
+        "SUMMARY:" + escapeIcs("UniBridge: " + task.title),
+        "DESCRIPTION:" + escapeIcs(task.text),
+        "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:UniBridge task reminder",
+        "END:VALARM", "END:VEVENT", "END:VCALENDAR"
+      ];
+      // Fold long lines for calendar clients.
+      const fold = line => {
+        const bytes = new TextEncoder();
+        let out = "", part = "";
+        for (const char of line) {
+          if (bytes.encode(part + char).length > 75) { out += part + "\r\n"; part = " "; }
+          part += char;
+        }
+        return out + part;
+      };
+      const blob = new Blob([lines.map(fold).join("\r\n") + "\r\n"], {type: "text/calendar;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "unibridge-" + task.id + ".ics";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function renderPlan() {
+      const uni = universities[universitySelect.value];
+      document.querySelector("#plan-description").textContent =
+        (uni ? uni.name : "Bremen pilot") + (countrySelect.value && !["eu","other"].includes(countrySelect.value) ? " · " + countrySelect.value : "") + " · Personal arrival tasks";
+      taskList.replaceChildren();
+      tasks().forEach(task => {
+        const record = entry(task.id);
+        const wrapper = document.createElement("div");
+        wrapper.className = "plan-task";
+        const label = document.createElement("label");
+        label.className = "task" + (record.done ? " done" : "");
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = Boolean(record.done);
+        const mark = document.createElement("span");
+        mark.className = "check";
+        mark.setAttribute("aria-hidden","true");
+        mark.textContent = "✓";
+        const copy = document.createElement("span");
+        const title = document.createElement("strong");
+        title.textContent = task.title;
+        const description = document.createElement("small");
+        description.textContent = task.text;
+        copy.append(title, description);
+        label.append(check, mark, copy);
+        wrapper.append(label);
+        if (task.url) {
+          const link = document.createElement("a");
+          link.className = "resource-link";
+          link.href = task.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = task.link + " ↗";
+          wrapper.append(link);
+        }
+        if (task.id === "visa") {
+          const guide = countryGuides.find(c => c.querySelector("summary").textContent === countrySelect.value);
+          if (guide) {
+            const a = document.createElement("a");
+            a.className = "resource-link";
+            a.href = "#country-guides";
+            a.textContent = "Read your country guide ↓";
+            a.addEventListener("click", () => { guide.open = true; });
+            wrapper.append(a);
+          }
+        }
+        const tools = document.createElement("div");
+        tools.className = "task-tools";
+        const dateLabel = document.createElement("label");
+        dateLabel.className = "date-control";
+        dateLabel.textContent = "Reminder date";
+        const date = document.createElement("input");
+        date.type = "date";
+        date.value = record.date || "";
+        dateLabel.append(date);
+        const calendar = document.createElement("button");
+        calendar.type = "button";
+        calendar.className = "calendar-button";
+        calendar.textContent = "Add to calendar (.ics)";
+        calendar.disabled = !date.value;
+        check.addEventListener("change", () => {
+          record.done = check.checked;
+          label.classList.toggle("done", check.checked);
+          save(); updateProgress(); updateReminders();
+        });
+        date.addEventListener("change", () => {
+          record.date = date.value;
+          calendar.disabled = !date.value;
+          save(); updateReminders();
+        });
+        calendar.addEventListener("click", () => calendarDownload(task));
+        tools.append(dateLabel, calendar);
+        wrapper.append(tools);
+        taskList.append(wrapper);
+      });
+      updateProgress();
+      updateReminders();
+    }
+    countrySelect.addEventListener("change", () => { save(); renderPlan(); });
+    universitySelect.addEventListener("change", () => { save(); renderPlan(); });
+    renderPlan();
   </script>
 </body>
 </html>
