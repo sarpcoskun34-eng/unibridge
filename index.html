@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f4ee">
   <title>UniBridge — Your first 90 days, made clearer</title>
+  <link rel="icon" type="image/svg+xml" href="./unibridge-mark.svg">
   <style>
     :root {
       --ink: #172c28;
@@ -155,11 +156,23 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
+    :root { --ink: #103c3a; --green: #c5efd6; --green-dark: #14625b; --paper: #f6f7f2; --line: #dce6dc; }
+    .brand { color: #005956; font-size: 24px; font-weight: 780; }
+    .brand-logo { display: block; width: 39px; height: 36px; object-fit: contain; }
+    h1 span, .section-kicker { color: #207760; }
+    .eyebrow:before, .progress-fill { background: #45b77c; }
+    .student-visual { position: relative; margin: 0; height: clamp(310px, 33vw, 420px); overflow: hidden; border-radius: 28px; background: #dce9df; box-shadow: var(--shadow); }
+    .student-visual img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 52% center; }
+    .student-visual figcaption { position: absolute; bottom: 16px; left: 16px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(255,254,250,.94); color: #103c3a; font-size: 11px; font-weight: 700; }
+    .caption-dot { width: 8px; height: 8px; border-radius: 50%; background: #39a66b; }
+    @media (max-width: 760px) {
+      .student-visual { height: auto; aspect-ratio: 1.55; border-radius: 20px; }
+    }
   </style>
 </head>
 <body>
   <header class="shell topbar">
-    <a class="brand" href="#" aria-label="UniBridge home"><span class="brand-mark">↗</span>unibridge</a>
+    <a class="brand" href="#" aria-label="UniBridge home"><img class="brand-logo" src="./unibridge-mark.svg" alt="" width="39" height="36">UniBridge</a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
       <a href="#country-guides">Country guides</a>
@@ -181,19 +194,10 @@
         </div>
         <p class="hero-note">A student-led concept, starting with a Bremen pilot.</p>
       </div>
-      <div class="visual" aria-label="Illustration of a personalized student onboarding plan">
-        <div class="orbit"></div>
-        <div class="float-tag left">One step at a time ✳</div>
-        <div class="map-card">
-          <div class="map-head"><span class="map-title">Your first weeks</span><span class="live-pill">Bremen pilot</span></div>
-          <div class="route"><span class="route-icon">⌂</span><div><strong>Get settled</strong><small>Registration, housing and local essentials</small></div></div>
-          <div class="route-line"></div>
-          <div class="route"><span class="route-icon">＋</span><div><strong>Feel covered</strong><small>Health insurance and important documents</small></div></div>
-          <div class="route-line"></div>
-          <div class="route"><span class="route-icon">✳</span><div><strong>Find your rhythm</strong><small>University onboarding and student life</small></div></div>
-        </div>
-        <div class="float-tag right">Made for your next step ↗</div>
-      </div>
+      <figure class="student-visual">
+        <img src="./students-campus.webp" alt="An illustration of four students chatting on a university campus" width="1440" height="810" fetchpriority="high">
+        <figcaption><span class="caption-dot" aria-hidden="true"></span> Student life · Bremen pilot</figcaption>
+      </figure>
     </section>
 
     <section class="shell section" id="checklist">
@@ -268,7 +272,7 @@
     </section>
   </main>
 
-  <footer class="shell footer"><strong>unibridge</strong><span>Making the first 90 days in Germany easier for international students.</span><span>Early concept · Bremen, Germany</span></footer>
+  <footer class="shell footer"><strong>UniBridge</strong><span>Making the first 90 days in Germany easier for international students.</span><span>Early concept · Bremen, Germany</span></footer>
 
   <script>
     const cityGuides = {
